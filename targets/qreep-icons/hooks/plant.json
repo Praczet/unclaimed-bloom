@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "type": "copy",
+      "dest": ["~/.cache/qreep/orbit-icons/colors.json"]
+    },
+    {
+      "type": "exec",
+      "command": "bash",
+      "args": ["-c", "~/.config/quickshell/qreep/scripts/qreep-recolor-icons || true"]
+    }
+  ]
+}

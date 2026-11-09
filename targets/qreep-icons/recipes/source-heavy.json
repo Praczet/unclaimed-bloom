@@ -1,0 +1,10 @@
+{
+  "name": "source-heavy",
+  "target": "qreep-icons",
+  "tokens": {
+    "icon_disc": { "bloom": "surface.base", "source": "background", "mix": 0.35 },
+    "icon_tile": { "bloom": "border.subtle", "source": "outline", "mix": 0.25 },
+    "icon_ink": { "bloom": "surface.raised", "source": "surface_variant", "mix": 0.35 },
+    "icon_glyph": { "bloom": "text.primary", "source": "on_primary_container", "mix": 0.55 }
+  }
+}

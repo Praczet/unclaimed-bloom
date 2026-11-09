@@ -1,0 +1,11 @@
+{
+  "name": "graphite-tweak-ish",
+  "target": "qreep-icons",
+  "basePalette": "nord-tweak-dark",
+  "tokens": {
+    "icon_disc": { "base": "background" },
+    "icon_tile": { "base": "comment" },
+    "icon_ink": { "base": "border" },
+    "icon_glyph": { "base": "foreground" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "subtle-ish",
+  "target": "qreep-icons",
+  "tokens": {
+    "icon_disc": { "bloom": "surface.base", "source": "background", "mix": 0.15 },
+    "icon_tile": { "bloom": "border.subtle", "source": "outline", "mix": 0.1 },
+    "icon_ink": { "bloom": "surface.raised", "source": "surface_variant", "mix": 0.15 },
+    "icon_glyph": { "bloom": "text.primary", "source": "on_primary_container", "mix": 0.35 }
+  }
+}
