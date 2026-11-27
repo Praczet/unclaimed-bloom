@@ -100,6 +100,8 @@ Planting takes about a minute: most apps change within seconds, `hyprlock` and `
 
 wallset uses the profile saved with `spore profile use <name>` (falling back to `desktop`). Override it per run with `UB_WALLSET_PROFILE=daily-light wallset …`. The old `walset` spelling still works — a quiet acknowledgement that the letter `l` is optional when your brain moves faster than your fingers.
 
+`UB_WALLSET_OSD=0` plants without the bloom OSD, for runs nobody started by hand. The living wallpaper of [plants](../../python/plants) uses it: every 90 minutes it runs `wallset-backend` on its newest picture with `UB_WALLSET_PROFILE=desktop-graphite-blooming-plants`, the desktop composition without the slow `icons` target.
+
 ### Change a palette, recipe or profile
 
 Edit it in this repo, then:

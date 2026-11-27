@@ -63,9 +63,9 @@ Usage: wallset-backend <wallpaper>
 
 Runs:
   matugen-cache <wallpaper> <dark|light>
-  spore sow <profile> --wallpaper <wallpaper> --bloom-osd
+  spore sow <profile> --wallpaper <wallpaper> [--bloom-osd]
   spore grow <profile>
-  spore plant <profile> --bloom-osd
+  spore plant <profile> [--bloom-osd]
 
 Default profile:
   $PROFILE
@@ -74,6 +74,8 @@ Environment:
   UB_WALLSET_PROFILE       Profile/composition override
   UB_WALLSET_SPORE         spore command/script
   UB_WALLSET_MATUGEN_MODE  dark|light override (default: profile source.variant)
+  UB_WALLSET_OSD           0 runs without the bloom OSD (default 1), for runs nobody
+                           started by hand, such as the plants wallpaper
 
 Saved profile:
   spore profile use <name>
@@ -145,7 +147,11 @@ MATUGEN_MODE="$(resolve_matugen_mode)"
 echo "  matugen:   $MATUGEN_MODE"
 UB_CACHE_DIR="$CACHE_DIR" "$REPO_DIR/scripts/matugen-cache" "$wallpaper" "$MATUGEN_MODE"
 
-"$SPORE" sow "$PROFILE" --wallpaper "$wallpaper" --bloom-osd
+# The bloom OSD shows the run's progress; a background run (UB_WALLSET_OSD=0) plants quietly.
+OSD=(--bloom-osd)
+[[ "${UB_WALLSET_OSD:-1}" == "0" ]] && OSD=()
+
+"$SPORE" sow "$PROFILE" --wallpaper "$wallpaper" "${OSD[@]}"
 "$SPORE" grow "$PROFILE"
 
 # Set wallpaper first so the desktop changes immediately while the rest plants
@@ -155,4 +161,4 @@ if ! pgrep -x awww-daemon > /dev/null 2>&1; then
 fi
 awww img "$wallpaper" --transition-type fade
 
-"$SPORE" plant "$PROFILE" --bloom-osd
+"$SPORE" plant "$PROFILE" "${OSD[@]}"
