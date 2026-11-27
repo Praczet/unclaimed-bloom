@@ -1,0 +1,17 @@
+{
+  "name": "desktop-graphite-blooming-plants",
+  "type": "composition",
+  "runs": [
+    {
+      "profile": "daily-gtk-blooming",
+      "targets": [
+        "gtk",
+        "gimp"
+      ]
+    },
+    {
+      "profile": "daily-graphite-blooming-plants"
+    }
+  ],
+  "currentProfile": "daily-graphite-blooming-plants"
+}
