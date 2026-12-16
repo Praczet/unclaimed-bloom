@@ -35,5 +35,7 @@
   "waybar": "Status bar colours. Retired.",
   "wlogout": "Logout menu. Dramatic exit, but themed.",
   "yazi": "Terminal file manager theme. Because previews deserve atmosphere too.",
+  "zen": "Zen browser colours: window background, accent, popups and settings pages, replacing Space themes; dark only, restart Zen to see them.",
+  "zen-devtools": "DevTools colours for the Zen browser, spliced into each install's profile; dark only, restart Zen to see them.",
   "zsh": "Fast-syntax-highlighting theme and shell colour variables."
 }

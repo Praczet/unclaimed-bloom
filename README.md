@@ -189,39 +189,42 @@ Also here: `unclaimed-bloom` starts the [workbench](docs/workbench.md), a browse
 
 | Target | What it themes | Lands in | Profiles |
 |---|---|---|---|
-| `atuin` | Shell history search theme. | `~/.config/atuin/themes/unclaimed-bloom.toml` | 11 |
-| `bat` | Syntax theme for bat, plus a matching delta config; rebuilds bat's cache. | `~/.config/bat/themes/unclaimed-bloom.tmTheme` +1 | 11 |
-| `broot` | Terminal tree navigator skin. | `~/.config/broot/skins/unclaimed-bloom.hjson` | 10 |
-| `btop` | System monitor theme; tells a running btop to reload. | `~/.config/btop/themes/unclaimed-bloom.theme` | 11 |
-| `claimed-bloom` | Theme for claimed-bloom itself, so the inspector wears the bloom it inspects. | `~/.config/claimed-bloom/themes/theme-unclaimed-bloom.json` | 11 |
-| `dbeaver` | Database GUI colours, applied by the dbeaver-theme repo's script. | via its hook script | 10 |
-| `eza` | ls replacement colours. | `~/.config/eza/theme.yml` | 11 |
-| `fovia` | FoviaSprout surfaces: Fovian QML colours and Fovia Web CSS variables. | `~/Development/FoviaSprout/spirit/quickshell/fovian/theme/colors/UnclaimedBloomFoviaColors.qml` +2 | 10 |
-| `ghostty` | Terminal theme. One of the main visible targets. | `~/.config/ghostty/themes/Unclaimed-Bloom` | 11 |
+| `atuin` | Shell history search theme. | `~/.config/atuin/themes/unclaimed-bloom.toml` | 12 |
+| `bat` | Syntax theme for bat, plus a matching delta config; rebuilds bat's cache. | `~/.config/bat/themes/unclaimed-bloom.tmTheme` +1 | 12 |
+| `broot` | Terminal tree navigator skin. | `~/.config/broot/skins/unclaimed-bloom.hjson` | 11 |
+| `btop` | System monitor theme; tells a running btop to reload. | `~/.config/btop/themes/unclaimed-bloom.theme` | 12 |
+| `claimed-bloom` | Theme for claimed-bloom itself, so the inspector wears the bloom it inspects. | `~/.config/claimed-bloom/themes/theme-unclaimed-bloom.json` | 12 |
+| `dbeaver` | Database GUI colours, applied by the dbeaver-theme repo's script. | via its hook script | 11 |
+| `eza` | ls replacement colours. | `~/.config/eza/theme.yml` | 12 |
+| `fovia` | FoviaSprout surfaces: Fovian QML colours and Fovia Web CSS variables. | `~/Development/FoviaSprout/spirit/quickshell/fovian/theme/colors/UnclaimedBloomFoviaColors.qml` +2 | 11 |
+| `ghostty` | Terminal theme. One of the main visible targets. | `~/.config/ghostty/themes/Unclaimed-Bloom` | 12 |
 | `gimp` | Colour layer for the Adart-Moonmix GIMP theme. | `~/.config/GIMP/3.2/themes/Adart-Moonmix/unclaimed-bloom-colors.css` | 8 |
-| `glow` | Markdown renderer style. | `~/.config/glow/unclaimed-bloom.json` | 11 |
+| `glow` | Markdown renderer style. | `~/.config/glow/unclaimed-bloom.json` | 12 |
 | `gtk` | GTK colours. Still depends on the sibling GTK skeleton; supervised visitation, see docs/gtk.md. | `~/.local/share/themes/ADArt-Unclaimed-Bloom/gtk-4.0/gtk-adart-unclaimed-bloom.css` +2 | 9 |
-| `gum` | Shell theme for gum, used by gummy-spore and other scripts. | `~/.config/gum/themes/unclaimed-bloom.sh` | 10 |
-| `hyprland` | Compositor colours; reloads Hyprland. | `~/.config/hypr/colors/matugen.conf` +1 | 11 |
-| `hyprlock` | Lock screen config plus a prepared gap/blur background, see docs/hyprlock.md. | `~/.config/hypr/hyprlock.conf` | 11 |
+| `gum` | Shell theme for gum, used by gummy-spore and other scripts. | `~/.config/gum/themes/unclaimed-bloom.sh` | 11 |
+| `hyprland` | Compositor colours; reloads Hyprland. | `~/.config/hypr/colors/matugen.conf` +1 | 12 |
+| `hyprlock` | Lock screen config plus a prepared gap/blur background, see docs/hyprlock.md. | `~/.config/hypr/hyprlock.conf` | 12 |
 | `icons` | Papirus-based icon recolouring through adart-matugener-icons. Icons still do icon things. | via its hook script | 11 |
-| `kitty` | Terminal theme, including SSH and SSH-prod variants; reloads kitty with SIGUSR1. | `~/.config/kitty/themes/Unclaimed-Bloom.conf` +2 | 11 |
-| `lazygit` | Git TUI theme, merged in through LG_CONFIG_FILE. | `~/.config/lazygit/unclaimed-bloom.yml` | 11 |
-| `logseq` | Splices a colour block into Logseq's custom.css. | via its hook script | 10 |
-| `mycli` | MySQL/MariaDB CLI colours. Terminal database comfort. | via its hook script | 11 |
-| `nvim` | Generated Lua colours for Neovim. | `~/.config/nvim/lua/generated/matugen-colors.lua` | 11 |
-| `oh-my-posh` | Prompt theme extending the base config with the bloom palette. | `~/.config/oh-my-posh/unclaimed-bloom.omp.json` | 11 |
-| `potato` | Health/overthinking tracker theme; runs potato-sync. The name is ridiculous. This is not a bug. | `~/.config/potato/theme.json` | 11 |
-| `qreep` | Colours for Qreep, the quickshell shell that also hosts the bloom OSD. | `~/Development/Hyprland/quickshell/Qreep/theme/colors/UnclaimedBloomColors.qml` +1 | 10 |
-| `qt6ct` | Qt colour scheme; nudges qt6ct to reload. | `~/.config/qt6ct/colors/unclaimed-bloom.conf` | 11 |
-| `rofi` | Launcher theme. | `~/.config/rofi/shared/matugen.rasi` | 11 |
-| `sddm` | Login screen theme.conf and background. | `/usr/local/share/sddm-adart-matugener/theme.conf` | 11 |
-| `sqlit` | SQL TUI theme. More database colour diplomacy. | `~/.config/sqlit/themes/unclaimed-bloom.json` | 11 |
-| `superfile` | Terminal file manager theme, selected without replacing the rest of Superfile's config. | `~/.config/superfile/theme/unclaimed-bloom.toml` | 10 |
-| `vl-convert` | Default Vega-Lite chart config. | `~/.config/vl-convert/config.json` | 10 |
-| `wlogout` | Logout menu. Dramatic exit, but themed. | `~/.config/wlogout/styles/matugen.css` | 11 |
-| `yazi` | Terminal file manager theme. Because previews deserve atmosphere too. | `~/.config/yazi/theme.toml` | 11 |
-| `zsh` | Fast-syntax-highlighting theme and shell colour variables. | `~/Data/Configs/zsh/fsh/unclaimed-bloom.ini` +1 | 11 |
+| `kitty` | Terminal theme, including SSH and SSH-prod variants; reloads kitty with SIGUSR1. | `~/.config/kitty/themes/Unclaimed-Bloom.conf` +2 | 12 |
+| `lazygit` | Git TUI theme, merged in through LG_CONFIG_FILE. | `~/.config/lazygit/unclaimed-bloom.yml` | 12 |
+| `logseq` | Splices a colour block into Logseq's custom.css. | via its hook script | 11 |
+| `mycli` | MySQL/MariaDB CLI colours. Terminal database comfort. | via its hook script | 12 |
+| `nvim` | Generated Lua colours for Neovim. | `~/.config/nvim/lua/generated/matugen-colors.lua` | 12 |
+| `oh-my-posh` | Prompt theme extending the base config with the bloom palette. | `~/.config/oh-my-posh/unclaimed-bloom.omp.json` | 12 |
+| `potato` | Health/overthinking tracker theme; runs potato-sync. The name is ridiculous. This is not a bug. | `~/.config/potato/theme.json` | 12 |
+| `qreep` | Colours for Qreep, the quickshell shell that also hosts the bloom OSD. | `~/Development/Hyprland/quickshell/Qreep/theme/colors/UnclaimedBloomColors.qml` +1 | 11 |
+| `qreep-icons` | — | `~/.cache/qreep/orbit-icons/colors.json` | 11 |
+| `qt6ct` | Qt colour scheme; nudges qt6ct to reload. | `~/.config/qt6ct/colors/unclaimed-bloom.conf` | 12 |
+| `rofi` | Launcher theme. | `~/.config/rofi/shared/matugen.rasi` | 12 |
+| `sddm` | Login screen theme.conf and background. | `/usr/local/share/sddm-adart-matugener/theme.conf` | 12 |
+| `sqlit` | SQL TUI theme. More database colour diplomacy. | `~/.config/sqlit/themes/unclaimed-bloom.json` | 12 |
+| `superfile` | Terminal file manager theme, selected without replacing the rest of Superfile's config. | `~/.config/superfile/theme/unclaimed-bloom.toml` | 11 |
+| `vl-convert` | Default Vega-Lite chart config. | `~/.config/vl-convert/config.json` | 11 |
+| `wlogout` | Logout menu. Dramatic exit, but themed. | `~/.config/wlogout/styles/matugen.css` | 12 |
+| `yazi` | Terminal file manager theme. Because previews deserve atmosphere too. | `~/.config/yazi/theme.toml` | 12 |
+| `zen` | Zen browser colours: window background, accent, popups and settings pages, replacing Space themes; dark only, restart Zen to see them. | via its hook script | 11 |
+| `zen-devtools` | DevTools colours for the Zen browser, spliced into each install's profile; dark only, restart Zen to see them. | via its hook script | 11 |
+| `zsh` | Fast-syntax-highlighting theme and shell colour variables. | `~/Data/Configs/zsh/fsh/unclaimed-bloom.ini` +1 | 12 |
 
 Retired (in `targets/`, used by no profile): `ags`, `iced`, `swaync`, `waybar`.
 <!-- targets:end -->
