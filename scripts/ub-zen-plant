@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+# %name: ub-zen-plant
+# %desc: Splice a rendered bloom block into every Zen profile that an install uses.
+# %icon: palette
+# %terminal: true
+# %categories: theme
+# %usage: ub-zen-plant <rendered-dir> <block-name> <source>:<profile-path> [...]
+# %safe: yes
+"""
+Plant hook worker for the Zen targets (zen, zen-devtools).
+
+Zen keeps random profile folder names (kzxui1z6.Default (release)-1), so a plain
+copy step cannot find them. This script reads installs.ini and treats every profile
+that an install uses as its default as a target. It falls back to the profiles.ini
+entry marked Default=1 when installs.ini is missing.
+
+Each <source>:<profile-path> pair splices <rendered-dir>/<source> into
+<profile>/<profile-path> with ub-splice-block, between the <block-name> markers.
+Everything outside the markers is left as it is. Example (zen-devtools):
+
+  ub-zen-plant ~/.cache/.../zen-devtools unclaimed-bloom-devtools \\
+      devtools.css:chrome/userChrome.css user.js:user.js
+
+Overrides:
+  ZEN_ROOT=<dir>        Zen data folder (default ~/.config/zen, then ~/.zen)
+  UB_ZEN_PROFILE=<dir>  plant into this one profile folder only (absolute, or relative to ZEN_ROOT)
+"""
+
+import configparser
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+SPLICE = Path(__file__).resolve().parent / "ub-splice-block"
+USAGE = "usage: ub-zen-plant <rendered-dir> <block-name> <source>:<profile-path> [...]"
+
+
+def find_root() -> Path | None:
+    override = os.environ.get("ZEN_ROOT")
+    if override:
+        return Path(override).expanduser()
+    for candidate in (Path("~/.config/zen").expanduser(), Path("~/.zen").expanduser()):
+        if (candidate / "profiles.ini").is_file():
+            return candidate
+    return None
+
+
+def read_ini(path: Path) -> configparser.ConfigParser:
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.optionxform = str  # keep key case: Default, Path, IsRelative
+    if path.is_file():
+        parser.read(path)
+    return parser
+
+
+def find_profiles(root: Path) -> list[Path]:
+    override = os.environ.get("UB_ZEN_PROFILE")
+    if override:
+        path = Path(override).expanduser()
+        return [path if path.is_absolute() else root / path]
+
+    profiles: list[Path] = []
+    installs = read_ini(root / "installs.ini")
+    for section in installs.sections():
+        default = installs[section].get("Default")
+        if default and (root / default) not in profiles:
+            profiles.append(root / default)
+    if profiles:
+        return profiles
+
+    ini = read_ini(root / "profiles.ini")
+    for section in ini.sections():
+        entry = ini[section]
+        if section.startswith("Profile") and entry.get("Default") == "1" and entry.get("Path"):
+            relative = entry.get("IsRelative", "1") == "1"
+            profiles.append(root / entry["Path"] if relative else Path(entry["Path"]))
+    return profiles
+
+
+def parse_pairs(raw: list[str]) -> list[tuple[str, str]] | None:
+    pairs: list[tuple[str, str]] = []
+    for item in raw:
+        source, sep, dest = item.partition(":")
+        if not sep or not source or not dest or dest.startswith("/") or ".." in Path(dest).parts:
+            print(
+                f"ub-zen-plant: bad pair '{item}'. Expected <source>:<profile-path>, "
+                "with a path inside the profile, e.g. zen.css:chrome/userChrome.css",
+                file=sys.stderr,
+            )
+            return None
+        pairs.append((source, dest))
+    return pairs
+
+
+def zen_is_running() -> bool:
+    result = subprocess.run(["pgrep", "-x", "zen-bin|zen"], capture_output=True)
+    return result.returncode == 0
+
+
+def main() -> int:
+    if len(sys.argv) < 4:
+        print(USAGE, file=sys.stderr)
+        return 2
+
+    rendered_dir = Path(sys.argv[1]).expanduser()
+    block = sys.argv[2]
+    pairs = parse_pairs(sys.argv[3:])
+    if pairs is None:
+        return 2
+
+    for source, _ in pairs:
+        if not (rendered_dir / source).is_file():
+            print(
+                f"ub-zen-plant: rendered file not found: {rendered_dir / source}\n"
+                "  Run: spore grow <profile> <target>",
+                file=sys.stderr,
+            )
+            return 1
+
+    root = find_root()
+    if root is not None and not (root / "profiles.ini").is_file():
+        print(
+            f"ub-zen-plant: no profiles.ini in {root}.\n"
+            "  Set ZEN_ROOT to the folder that holds profiles.ini, or unset it to use ~/.config/zen.",
+            file=sys.stderr,
+        )
+        return 1
+    if root is None:
+        print(
+            "ub-zen-plant: no Zen data folder found (looked for ~/.config/zen and ~/.zen).\n"
+            "  Start Zen once so it creates a profile, or set ZEN_ROOT to the folder that holds profiles.ini.",
+            file=sys.stderr,
+        )
+        return 1
+
+    profiles = find_profiles(root)
+    if not profiles:
+        print(
+            f"ub-zen-plant: no default profile in {root}/installs.ini or profiles.ini.\n"
+            "  Set UB_ZEN_PROFILE to the profile folder to theme.",
+            file=sys.stderr,
+        )
+        return 1
+
+    failed = False
+    for profile in profiles:
+        if not profile.is_dir():
+            print(f"ub-zen-plant: profile folder not found, skipped: {profile}", file=sys.stderr)
+            failed = True
+            continue
+        for source, dest in pairs:
+            (profile / dest).parent.mkdir(parents=True, exist_ok=True)
+            result = subprocess.run([str(SPLICE), str(profile / dest), str(rendered_dir / source), block])
+            failed = failed or result.returncode != 0
+
+    if zen_is_running():
+        print(
+            "ub-zen-plant: Zen is running. Restart Zen (Ctrl+Q, then start it) to see the new colours: "
+            "it reads userChrome.css and user.js only at startup."
+        )
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
