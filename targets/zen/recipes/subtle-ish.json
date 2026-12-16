@@ -1,0 +1,20 @@
+{
+  "name": "subtle-ish",
+  "target": "zen",
+  "tokens": {
+    "window_bg": { "bloom": "surface.dim", "source": "surface_container_lowest", "mix": 0.05 },
+    "base_bg": { "bloom": "surface.base", "source": "background", "mix": 0.05 },
+    "raised_bg": { "bloom": "surface.raised", "source": "surface_container", "mix": 0.05 },
+    "border": { "bloom": "border.subtle", "source": "outline_variant", "mix": 0.05 },
+    "fg": { "bloom": "text.primary" },
+    "accent": { "bloom": "accent.primary", "source": "primary", "mix": 0.35 },
+
+    "glow": { "bloom": "accent.primary", "source": "primary", "mix": 0.5 },
+
+    "window_glow": { "token": "window_bg", "tint": "accent", "mix": 0.12 },
+    "accent_dim": { "token": "base_bg", "tint": "accent", "mix": 0.2 },
+    "accent_soft": { "token": "base_bg", "tint": "accent", "mix": 0.3 },
+    "accent_fg": { "token": "accent", "tint": "fg", "mix": 0.2 },
+    "glow_outline": { "token": "raised_bg", "tint": "glow", "mix": 0.6 }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "graphite-tweak-ish",
+  "target": "zen",
+  "basePalette": "nord-tweak-dark",
+  "tokens": {
+    "window_bg": { "base": "background_dark" },
+    "base_bg": { "base": "background" },
+    "raised_bg": { "base": "background_highlight" },
+    "border": { "base": "border" },
+    "fg": { "base": "foreground" },
+    "accent": { "bloom": "accent.primary", "source": "primary", "mix": 0.3 },
+
+    "glow": { "bloom": "accent.primary", "source": "primary", "mix": 0.4 },
+
+    "window_glow": { "token": "window_bg", "tint": "accent", "mix": 0.08 },
+    "accent_dim": { "token": "base_bg", "tint": "accent", "mix": 0.2 },
+    "accent_soft": { "token": "base_bg", "tint": "accent", "mix": 0.3 },
+    "accent_fg": { "token": "accent", "tint": "fg", "mix": 0.2 },
+    "glow_outline": { "token": "raised_bg", "tint": "glow", "mix": 0.5 }
+  }
+}
