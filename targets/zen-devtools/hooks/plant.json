@@ -1,0 +1,15 @@
+{
+  "steps": [
+    {
+      "type": "exec",
+      "command": "{{data_dir}}/scripts/ub-zen-plant",
+      "args": [
+        "{{rendered_dir}}",
+        "unclaimed-bloom-devtools",
+        "devtools.css:chrome/userChrome.css",
+        "devtools.css:chrome/userContent.css",
+        "user.js:user.js"
+      ]
+    }
+  ]
+}

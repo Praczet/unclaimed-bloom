@@ -1,0 +1,48 @@
+{
+  "name": "subtle-ish",
+  "target": "zen-devtools",
+  "tokens": {
+    "body_bg": { "bloom": "surface.base", "source": "background", "mix": 0.05 },
+    "sidebar_bg": { "bloom": "surface.dim", "source": "surface_container_low", "mix": 0.05 },
+    "toolbar_bg": { "bloom": "surface.dim", "source": "surface_container_low", "mix": 0.05 },
+    "tab_toolbar_bg": { "bloom": "surface.dim", "source": "surface_container_lowest", "mix": 0.05 },
+    "raised_bg": { "bloom": "surface.raised", "source": "surface_container", "mix": 0.05 },
+    "emphasized_bg": { "bloom": "surface.highest", "source": "surface_container_high", "mix": 0.05 },
+    "popup_bg": { "bloom": "surface.raised", "source": "surface_container_high", "mix": 0.05 },
+    "select_bg": { "bloom": "surface.highest", "source": "surface_container_highest", "mix": 0.05 },
+    "splitter": { "bloom": "border.subtle", "source": "outline_variant", "mix": 0.05 },
+    "splitter_strong": { "bloom": "border.strong", "source": "outline", "mix": 0.05 },
+
+    "fg_strong": { "bloom": "text.primary" },
+    "fg": { "bloom": "text.secondary" },
+    "fg_muted": { "bloom": "text.muted" },
+    "icon": { "bloom": "text.secondary" },
+
+    "accent": { "bloom": "accent.primary", "source": "primary", "mix": 0.35 },
+    "focus": { "bloom": "accent.primary", "source": "primary", "mix": 0.4 },
+    "link": { "bloom": "state.info", "source": "primary", "mix": 0.3 },
+    "selection_bg": { "bloom": "selection.background", "source": "primary_container", "mix": 0.35 },
+    "selection_fg": { "bloom": "selection.foreground" },
+    "text_selection_bg": { "bloom": "selection.background", "source": "primary_container", "mix": 0.25 },
+
+    "syntax_keyword": { "bloom": "accent.secondary", "source": "secondary", "mix": 0.12 },
+    "syntax_identifier": { "bloom": "accent.primary", "source": "primary", "mix": 0.12 },
+    "syntax_variable2": { "base": "magenta", "source": "tertiary", "mix": 0.1 },
+    "syntax_property": { "base": "yellow", "source": "tertiary", "mix": 0.1 },
+    "syntax_string": { "base": "green", "source": "primary", "mix": 0.08 },
+    "syntax_number": { "base": "orange", "source": "tertiary", "mix": 0.1 },
+    "syntax_type": { "base": "cyan", "source": "secondary", "mix": 0.1 },
+    "syntax_atom": { "base": "red", "source": "error", "mix": 0.08 },
+
+    "success": { "bloom": "state.success", "source": "primary", "mix": 0.05 },
+    "warning": { "bloom": "state.warning", "source": "tertiary", "mix": 0.05 },
+    "danger": { "bloom": "state.danger", "source": "error", "mix": 0.08 },
+
+    "selection_hover_bg": { "token": "body_bg", "tint": "accent", "mix": 0.12 },
+    "warning_bg": { "token": "body_bg", "tint": "warning", "mix": 0.14 },
+    "warning_border": { "token": "body_bg", "tint": "warning", "mix": 0.3 },
+    "error_bg": { "token": "body_bg", "tint": "danger", "mix": 0.16 },
+    "error_border": { "token": "body_bg", "tint": "danger", "mix": 0.35 },
+    "contrast_bg": { "token": "body_bg", "tint": "warning", "mix": 0.25 }
+  }
+}

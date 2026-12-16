@@ -1,0 +1,49 @@
+{
+  "name": "graphite-tweak-ish",
+  "target": "zen-devtools",
+  "basePalette": "nord-tweak-dark",
+  "tokens": {
+    "body_bg": { "base": "background" },
+    "sidebar_bg": { "base": "background_dark" },
+    "toolbar_bg": { "base": "background_dark" },
+    "tab_toolbar_bg": { "base": "background_dark" },
+    "raised_bg": { "base": "background_highlight" },
+    "emphasized_bg": { "base": "background_highlight" },
+    "popup_bg": { "base": "background_highlight" },
+    "select_bg": { "base": "border" },
+    "splitter": { "base": "border" },
+    "splitter_strong": { "base": "comment" },
+
+    "fg_strong": { "base": "foreground" },
+    "fg": { "base": "foreground_dark" },
+    "fg_muted": { "base": "comment" },
+    "icon": { "base": "foreground_dark" },
+
+    "accent": { "bloom": "accent.primary", "source": "primary", "mix": 0.3 },
+    "focus": { "bloom": "accent.primary", "source": "primary", "mix": 0.35 },
+    "link": { "base": "blue", "source": "primary", "mix": 0.2 },
+    "selection_bg": { "base": "selection_background", "source": "primary_container", "mix": 0.2 },
+    "selection_fg": { "base": "selection_foreground" },
+    "text_selection_bg": { "base": "selection_background" },
+
+    "syntax_keyword": { "base": "purple", "source": "secondary", "mix": 0.08 },
+    "syntax_identifier": { "bloom": "accent.primary", "source": "primary", "mix": 0.08 },
+    "syntax_variable2": { "base": "magenta" },
+    "syntax_property": { "base": "yellow", "source": "tertiary", "mix": 0.06 },
+    "syntax_string": { "base": "green" },
+    "syntax_number": { "base": "orange" },
+    "syntax_type": { "base": "cyan" },
+    "syntax_atom": { "base": "red" },
+
+    "success": { "base": "green" },
+    "warning": { "base": "yellow" },
+    "danger": { "base": "red", "source": "error", "mix": 0.08 },
+
+    "selection_hover_bg": { "token": "body_bg", "tint": "accent", "mix": 0.12 },
+    "warning_bg": { "token": "body_bg", "tint": "warning", "mix": 0.14 },
+    "warning_border": { "token": "body_bg", "tint": "warning", "mix": 0.3 },
+    "error_bg": { "token": "body_bg", "tint": "danger", "mix": 0.16 },
+    "error_border": { "token": "body_bg", "tint": "danger", "mix": 0.35 },
+    "contrast_bg": { "token": "body_bg", "tint": "warning", "mix": 0.25 }
+  }
+}
