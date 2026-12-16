@@ -20,6 +20,8 @@
     "sqlit": "subtle-ish",
     "icons": "subtle-ish",
     "nvim": "source-heavy",
+    "zen": "source-heavy",
+    "zen-devtools": "source-heavy",
     "gum": "subtle-ish",
     "potato": "subtle-ish",
     "fovia": "subtle-ish",
